@@ -11,14 +11,16 @@
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.netlify.json",
     "resume": "node scripts/cv/launch.mjs sync",
     "cv:setup": "node scripts/cv/launch.mjs setup",
     "cv:sync": "node scripts/cv/launch.mjs sync",
     "cv:watch": "node scripts/cv/launch.mjs watch",
-    "test:cv": "node --test tests/cv-*.test.mjs"
+    "test:cv": "node --test tests/cv-*.test.mjs",
+    "test:game": "node --test tests/task-tracker-*.test.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.14",
     "pdfjs-dist": "6.5.438",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

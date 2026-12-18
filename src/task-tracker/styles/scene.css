@@ -1,0 +1,37 @@
+.scene { position: absolute; inset: 0; }
+.scene svg { display: block; width: 100%; height: 100%; }
+.cat, .prop { cursor: pointer; }
+.cat.bob { animation: bob 1.4s steps(1) infinite; }
+.cat.hop { animation: hop .36s steps(1) infinite; }
+.toy.bounce { animation: hop .3s steps(1) 5; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes bob { 50% { transform: translateY(1px); } }
+@keyframes hop { 50% { transform: translateY(-2px); } }
+
+/* Hearts and rewards that float up */
+.fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.pop {
+  position: absolute;
+  width: 28px;
+  height: 24px;
+  margin-left: -14px;
+  animation: rise .9s ease-out forwards;
+}
+.pop .ic { display: block; width: 100%; height: 100%; }
+.gain {
+  --tx: -50%;
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font: 800 18px/1 var(--display);
+  box-shadow: var(--lip);
+  animation: rise 1.1s ease-out forwards;
+  white-space: nowrap;
+}
+.gain .ic { width: 20px; height: 20px; }
+@keyframes rise { to { transform: translate(var(--tx, 0), -70px) scale(1.15); opacity: 0; } }

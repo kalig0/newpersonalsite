@@ -1,0 +1,98 @@
+.hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 10px 10px 0;
+  display: grid;
+  gap: 7px;
+  z-index: 3;
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+.hudrow { display: flex; gap: 7px; align-items: center; }
+
+.chip {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: var(--lip);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.home { padding: 4px 14px 4px 4px; cursor: pointer; text-align: left; margin-right: auto; min-width: 0; }
+.home .lv {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--marm);
+  display: grid;
+  place-items: center;
+  font: 800 17px/1 var(--display);
+  flex: none;
+  position: relative;
+}
+.home .lv small {
+  position: absolute;
+  top: -5px;
+  left: -2px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 9.5px;
+  padding: 2px 4px;
+  letter-spacing: .03em;
+}
+.home b { display: block; font: 800 16.5px/1.1 var(--display); white-space: nowrap; }
+.home i {
+  display: block;
+  font: 700 11.5px/1.2 var(--body);
+  color: var(--ink2);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.num { padding: 0 12px 0 8px; font: 800 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.num .ic { width: 20px; height: 20px; }
+.round { width: 40px; justify-content: center; cursor: pointer; flex: none; }
+.round .ic { width: 20px; height: 16px; }
+
+.need {
+  flex: 1;
+  padding: 6px 12px 6px 10px;
+  gap: 8px;
+  min-height: 30px;
+  font: 800 13px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--ink2);
+}
+
+.say {
+  justify-self: center;
+  background: rgba(255, 255, 255, .92);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  padding: 5px 13px;
+  font: 700 13.5px/1.3 var(--body);
+  max-width: 94%;
+  text-align: center;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.acts { justify-self: start; display: grid; gap: 7px; }
+.act {
+  width: 100%;
+  font: 700 16px/1 var(--display);
+  padding: 4px 12px 4px 9px;
+  gap: 7px;
+  cursor: pointer;
+  background: #fff6ec;
+  justify-content: flex-start;
+}
+.act:active { transform: translateY(3px); box-shadow: none; }
+.act .ic { width: 20px; height: 16px; }
+.act .cnt { font-size: 15px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.act.dim span { color: var(--ink2); }

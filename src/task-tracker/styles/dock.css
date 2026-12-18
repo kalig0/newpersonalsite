@@ -1,0 +1,59 @@
+.dock {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 2px 7px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: var(--lip);
+}
+.dk {
+  border: 0;
+  background: none;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font: 800 13px/1 var(--display);
+  color: var(--ink);
+  padding: 0;
+  position: relative;
+  min-width: 0;
+}
+.ball {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform .08s;
+}
+.ball .ic { width: 30px; height: 30px; }
+.dk:active .ball { transform: translateY(3px); box-shadow: none; }
+.dk[aria-pressed='true'] .ball {
+  background: #fff;
+  border-color: var(--marm-d);
+  box-shadow: 0 3px 0 var(--marm-d);
+}
+.badge {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 8px);
+  min-width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  background: var(--rose);
+  color: #fff;
+  font: 800 12.5px/21px var(--display);
+  padding: 0 5px;
+  box-shadow: 0 0 0 2px var(--ink);
+  text-align: center;
+}

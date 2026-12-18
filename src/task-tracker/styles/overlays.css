@@ -1,0 +1,47 @@
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 196px;
+  transform: translate(-50%, 16px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 14.5px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 8;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(51, 38, 74, .55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+.mbox {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  padding: 18px;
+  max-width: 330px;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  box-shadow: 0 5px 0 var(--ink);
+  animation: up .2s ease-out;
+}
+.mbox .pv { width: 120px; }
+.mbox h2 { font-size: 22px; }
+.mbox .row { justify-content: center; }

@@ -42,7 +42,7 @@ npm run dev
 `assets/cv.md` is the editable master CV and is publicly tracked in this
 repository. Add verified facts there. Website copy in `src/content/portfolio.json`
 and the public PDF are derived outputs; avoid maintaining separate facts in them.
-The deployed website is static and requires neither Codex nor career-ops at
+The deployed portfolio is static and requires neither Codex nor career-ops at
 runtime.
 
 Generate and validate the website content and résumé locally:
@@ -105,10 +105,29 @@ once to LinkedIn's Featured section with the title **Daniel Yu — Resume**. New
 portfolio deployments update the linked PDF; an uploaded LinkedIn document is
 a separate copy and does not update with this workflow.
 
+## Two Tabbies
+
+The task tracker game at `/task-tracker` is a separate page with its own React
+app in `src/task-tracker/`:
+
+- `game/` holds the rules and item list, with no DOM or React.
+- `art/` holds the pictures as PNGs, one image pixel per art pixel. `sprites.ts`
+  says where each one sits. Cats and clothes share one 28 x 34 canvas so they
+  line up. Each cat has one picture per mood.
+- `state/` holds the save, save codes and sync.
+- `components/` and `styles/` hold the interface.
+
+Progress is saved in the browser. A player can also create a private sync link,
+which stores the save in Netlify Blobs through
+`netlify/functions/task-tracker-save.mts`. Anyone with the link can read and
+change that save. `npm run dev` does not run the function, so creating a link
+fails there; use `netlify dev` or a deployed site to try it.
+
 ## Validation and production build
 
 ```sh
 npm run test:cv
+npm run test:game
 npm run typecheck
 npm run lint
 npm run build

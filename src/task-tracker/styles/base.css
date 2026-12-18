@@ -1,0 +1,115 @@
+:root {
+  --paper: #eceefa;
+  --card: #ffffff;
+  --ink: #33264a;
+  --ink2: #6b6184;
+  --line: #dad6ea;
+  --marm: #f29a45;
+  --marm-d: #c96a22;
+  --good: #2f8f5e;
+  --rose: #d9456b;
+  --lip: 0 3px 0 var(--ink);
+  --display: 'Pixelify Sans', 'Trebuchet MS', system-ui, sans-serif;
+  --body: 'Nunito', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #cdd2ec;
+  color: var(--ink);
+  font: 500 16px/1.4 var(--body);
+  -webkit-text-size-adjust: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Lets the game size itself against the body. */
+#root { display: contents; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.15; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+img, image { image-rendering: pixelated; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #4f63d9; outline-offset: 2px; }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.game {
+  position: relative;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #d9def4;
+}
+@media (min-width: 520px) {
+  body { display: grid; place-items: center; }
+  .game {
+    width: 440px;
+    height: min(100%, 900px);
+    border-radius: 12px;
+    box-shadow: 0 0 0 4px var(--ink), 0 20px 50px rgba(51, 38, 74, .3);
+  }
+}
+
+/* Shared pieces */
+.ic { width: 18px; height: 18px; flex: none; object-fit: contain; }
+
+.btn {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 9px 16px;
+  min-height: 46px;
+  font: 800 16px/1.1 var(--display);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .08s;
+}
+.btn.primary { background: var(--marm); }
+.btn.small { min-height: 38px; padding: 6px 12px; border-radius: 7px; font-size: 14.5px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn:active { transform: translateY(3px); box-shadow: none; }
+
+.bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  overflow: hidden;
+}
+.bar i { display: block; height: 100%; background: var(--marm); transition: width .4s; }
+.bar i.play { background: #6f86e0; }
+.bar i.low { background: var(--rose); }
+
+.pv {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.pv svg { width: 100%; height: 100%; }
+.hint { font-size: 14px; color: var(--ink2); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row.spread { justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
