@@ -1,7 +1,18 @@
 import { useState, type FormEvent, type RefObject } from 'react'
 import { SIZES } from '../../game/items.ts'
 import { MAX_TASK_LENGTH } from '../../game/rules.ts'
-import type { GameState, Size } from '../../game/types.ts'
+import type { GameState, Payout, Size } from '../../game/types.ts'
+import Icon from '../Icon.tsx'
+
+function Pay({ coins, fish }: Payout) {
+  return (
+    <>
+      <Icon name="coin" />+{coins}
+      <span className="sr">coins</span> · <Icon name="fish" />+{fish}
+      <span className="sr">fish</span>
+    </>
+  )
+}
 
 interface Props {
   game: GameState
@@ -67,8 +78,7 @@ export default function TasksPanel({ game, inputRef, onAdd, onDone, onUndo, onRe
             <div>
               <span className="tt">{task.text}</span>
               <span className="meta">
-                {SIZES[task.size].label}, {SIZES[task.size].coins} coins
-                {task.example && ' · example'}
+                {SIZES[task.size].label} · <Pay {...SIZES[task.size]} />
               </span>
             </div>
             <button className="btn primary small" onClick={() => onDone(task.id)}>
@@ -88,9 +98,7 @@ export default function TasksPanel({ game, inputRef, onAdd, onDone, onUndo, onRe
           <li key={task.id} className="task done">
             <div>
               <span className="tt">{task.text}</span>
-              <span className="meta">
-                +{task.paid?.coins} coins, +{task.paid?.fish} fish
-              </span>
+              <span className="meta">{task.paid && <Pay {...task.paid} />}</span>
             </div>
             <button className="btn small" onClick={() => onUndo(task.id)}>
               Undo

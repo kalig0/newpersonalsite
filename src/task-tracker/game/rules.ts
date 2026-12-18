@@ -70,8 +70,8 @@ export function currentStreak(s: GameState, now: number): number {
 
 export const playWait = (s: GameState, now: number) => s.lastPlay + PLAY_COOLDOWN - now
 
-export function newTask(text: string, size: Size, example = false): Task {
-  return { id: newId(), text, size, done: false, doneAt: null, paid: null, example }
+export function newTask(text: string, size: Size): Task {
+  return { id: newId(), text, size, done: false, doneAt: null, paid: null }
 }
 
 export function newState(now: number): GameState {
@@ -96,11 +96,7 @@ export function newState(now: number): GameState {
     play: { v: 62, t: now },
     day: { date: dayKey(now), coins: 0, done: 0 },
     streak: { count: 0, last: null, best: 0, prev: null },
-    tasks: [
-      newTask('Drink a glass of water', 's', true),
-      newTask('Reply to one message you have been putting off', 'm', true),
-      newTask('Finish the thing you keep postponing', 'b', true),
-    ],
+    tasks: [],
   }
 }
 

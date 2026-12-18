@@ -36,7 +36,6 @@ export interface Task {
   done: boolean
   doneAt: number | null
   paid: Payout | null
-  example: boolean
 }
 
 export interface Cat {

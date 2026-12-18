@@ -23,6 +23,8 @@ function cleanTask(raw: unknown, now: number): Task[] {
   const t = obj(raw)
   if (typeof t.text !== 'string' || !isSize(t.size)) return []
   const done = !!t.done
+  // New games used to start with example tasks. Drop any that were never done.
+  if (t.example && !done) return []
   const paid = obj(t.paid)
   return [
     {
@@ -32,7 +34,6 @@ function cleanTask(raw: unknown, now: number): Task[] {
       done,
       doneAt: done ? num(t.doneAt, now) : null,
       paid: done ? { coins: num(paid.coins, 0), fish: num(paid.fish, 0) } : null,
-      example: !!t.example,
     },
   ]
 }

@@ -129,10 +129,26 @@ test('save codes round-trip and reject damage', () => {
 
 test('save codes from the first, single-file version still load', () => {
   // Made with that version's own encoder.
-  const code = 'eyJ2IjoxLCJyZXYiOjAsImNvaW5zIjo0MiwiZmlzaCI6MiwieHAiOjAsInRvdGFsRG9uZSI6MCwibWF4TGV2ZWwiOjEsImxhc3RQbGF5IjowLCJsYXN0UGV0IjowLCJvd25lZCI6WyJ5YXJuIiwicGFydHkiXSwiaGlkZGVuIjpbXSwidG95IjoieWFybiIsImNhdHMiOnsiZ3JheSI6eyJuYW1lIjoiTcO8c2xpIiwid2VhciI6eyJoYXQiOiJwYXJ0eSIsIm5lY2siOm51bGwsImZhY2UiOm51bGx9fSwib3JhbmdlIjp7Im5hbWUiOiJDaGVlc2VwdWZmIiwid2VhciI6eyJoYXQiOm51bGwsIm5lY2siOm51bGwsImZhY2UiOm51bGx9fX0sImJlbGx5Ijp7InYiOjYyLCJ0IjoxNzgxMDQ5NjAwMDAwfSwicGxheSI6eyJ2Ijo2MiwidCI6MTc4MTA0OTYwMDAwMH0sImRheSI6eyJkYXRlIjoiMjAyNi0wNi0wOSIsImNvaW5zIjowLCJkb25lIjowfSwic3RyZWFrIjp7ImNvdW50IjowLCJsYXN0IjpudWxsLCJiZXN0IjowLCJwcmV2IjpudWxsfSwidGFza3MiOlt7ImlkIjoibTFscXJrZjQiLCJ0ZXh0Ijoiw4FndWEg8J+QnyIsInNpemUiOiJzIiwiZG9uZSI6ZmFsc2UsImRvbmVBdCI6bnVsbCwicGFpZCI6bnVsbCwiZXhhbXBsZSI6dHJ1ZX1dfQ==';
+  const code = 'eyJ2IjoxLCJyZXYiOjAsImNvaW5zIjo0MiwiZmlzaCI6MiwieHAiOjAsInRvdGFsRG9uZSI6MCwibWF4TGV2ZWwiOjEsImxhc3RQbGF5IjowLCJsYXN0UGV0IjowLCJvd25lZCI6WyJ5YXJuIiwicGFydHkiXSwiaGlkZGVuIjpbXSwidG95IjoieWFybiIsImNhdHMiOnsiZ3JheSI6eyJuYW1lIjoiTcO8c2xpIiwid2VhciI6eyJoYXQiOiJwYXJ0eSIsIm5lY2siOm51bGwsImZhY2UiOm51bGx9fSwib3JhbmdlIjp7Im5hbWUiOiJDaGVlc2VwdWZmIiwid2VhciI6eyJoYXQiOm51bGwsIm5lY2siOm51bGwsImZhY2UiOm51bGx9fX0sImJlbGx5Ijp7InYiOjYyLCJ0IjoxNzgxMDQ5NjAwMDAwfSwicGxheSI6eyJ2Ijo2MiwidCI6MTc4MTA0OTYwMDAwMH0sImRheSI6eyJkYXRlIjoiMjAyNi0wNi0wOSIsImNvaW5zIjowLCJkb25lIjowfSwic3RyZWFrIjp7ImNvdW50IjowLCJsYXN0IjpudWxsLCJiZXN0IjowLCJwcmV2IjpudWxsfSwidGFza3MiOlt7ImlkIjoibTFscXJrZjQiLCJ0ZXh0Ijoiw4FndWEg8J+QnyIsInNpemUiOiJzIiwiZG9uZSI6ZmFsc2UsImRvbmVBdCI6bnVsbCwicGFpZCI6bnVsbCwiZXhhbXBsZSI6ZmFsc2V9XX0=';
   const s = sanitize(decodeSave(code), NOON);
   assert.equal(s.coins, 42);
   assert.equal(s.cats.gray.name, 'Müsli');
   assert.equal(s.cats.gray.wear.hat, 'party');
   assert.equal(s.tasks[0].text, 'Água 🐟');
+});
+
+test('unfinished example tasks from older saves are dropped', () => {
+  assert.deepEqual(rules.newState(NOON).tasks, []);
+  const s = sanitize(
+    {
+      day: { date: rules.dayKey(NOON) },
+      tasks: [
+        { text: 'example', size: 's', example: true },
+        { text: 'finished example', size: 's', example: true, done: true, doneAt: NOON },
+        { text: 'mine', size: 's', example: false },
+      ],
+    },
+    NOON,
+  );
+  assert.deepEqual(s.tasks.map((t) => t.text), ['finished example', 'mine']);
 });

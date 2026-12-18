@@ -114,7 +114,14 @@ button.tile[aria-pressed='true'] { border-color: var(--marm-d); background: #fff
   padding: 9px 8px 9px 12px;
 }
 .task .tt { display: block; font-weight: 800; overflow-wrap: anywhere; line-height: 1.25; }
-.task .meta { display: block; font-size: 13px; color: var(--ink2); font-weight: 700; }
+.task .meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink2);
+  font-weight: 700;
+}
 .task.done {
   grid-template-columns: minmax(0, 1fr) auto;
   background: transparent;
